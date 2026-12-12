@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Web app with user authentication (login required); built on the Bolt Node.js starter with vite-react.
-- Uses Supabase for backend/database and auth connectivity.
+- Uses Supabase for backend/database and auth; manages leads and accounts data.
 
 ## Brand personality & voice
 
@@ -16,12 +16,12 @@
 
 ## Decisions, constraints & rationale
 
-- Auth is routed through the Supabase backend; unreachable database (not bad credentials) was the cause of a login failure — sign-in requests never reached the server.
-- Database connection to Supabase must be managed/re-established via the Supabase panel in Bolt; connection details aren't directly readable from the project.
-- User credentials were ruled out as the failure cause; no code changes were needed for that issue.
+- Login failure was caused by the Supabase project being paused (free plan auto-pauses after ~a week of inactivity), not bad credentials; no code changes were needed.
+- Supabase free-tier constraint: database pauses on inactivity and must be restored via the Supabase dashboard ("Restore/Resume project"); restore preserves all data.
+- Database connection to Supabase is managed via the Supabase panel in Bolt; connection details aren't directly readable from the project. It reconnects automatically once the project is active.
+- Mitigation for future pauses: keep the app in regular use or upgrade the Supabase project to a paid plan.
 
 ## Open questions & assumptions
 
-- Assumed user account exists in Supabase; not yet verified (pending check if issue recurs after reconnect).
-- Whether login works after the user reconnects the database is unconfirmed.
-- No product details (name, purpose beyond login, audience) known yet.
+- Assumed user account exists in Supabase; not yet verified (pending check if login still fails after restore).
+- Whether login works after the database restore completes is unconfirmed.
